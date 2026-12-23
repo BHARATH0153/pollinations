@@ -406,7 +406,11 @@ export async function getModels(kind?: ModelKind): Promise<ModelInfo[]> {
  * ```ts
  * import fs from 'fs';
  * const audio = fs.readFileSync('speech.mp3');
- * const { text } = await transcribe(audio);
+ * const audioData = audio.buffer.slice(
+ *   audio.byteOffset,
+ *   audio.byteOffset + audio.byteLength,
+ * ) as ArrayBuffer;
+ * const { text } = await transcribe(audioData);
  * ```
  */
 export async function transcribe(

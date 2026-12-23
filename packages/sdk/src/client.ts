@@ -1725,7 +1725,11 @@ export class Pollinations {
      * // From a file (Node.js)
      * import fs from 'fs';
      * const audioBuffer = fs.readFileSync('speech.mp3');
-     * const result = await pollinations.transcribe(audioBuffer, { model: 'openai/whisper-large-v3' });
+     * const audioData = audioBuffer.buffer.slice(
+     *   audioBuffer.byteOffset,
+     *   audioBuffer.byteOffset + audioBuffer.byteLength,
+     * ) as ArrayBuffer;
+     * const result = await pollinations.transcribe(audioData, { model: 'openai/whisper-large-v3' });
      * console.log(result.text);
      *
      * // From a Blob (browser)
